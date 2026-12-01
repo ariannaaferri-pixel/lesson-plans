@@ -423,3 +423,19 @@ ol.items li + li { border-top: 1px solid #b9c1cd; }
 ol.items li.has-uses::before { top: 8px; transform: none; }
 ol.items li.usesonly { counter-increment: none; padding-left: 12px; }
 ol.items li.usesonly::before { display: none; }
+
+/* ---- heads-up row (12/1/26): e.g. the review sheet the day before a mastery check ---- */
+ol.items li.alert, ol.items li.alert:nth-child(even) {
+  background: #fdeaea; box-shadow: inset 6px 0 0 #d62828;
+}
+ol.items li.alert:hover { background: #fbdcdc; }
+ol.items li.alert::before { background: #d62828; top: 10px; transform: none; }
+.alert-row { flex: 1 1 100%; margin: 2px 0 0; }
+.alert-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #d62828; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 3px 12px; border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(214, 40, 40, 0.30);
+}
+.alert-tag .ic { width: 17px; height: 17px; }
+ol.items li.alert .iname, ol.items li.alert .ilink { color: #a11616; }
