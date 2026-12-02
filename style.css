@@ -439,3 +439,12 @@ ol.items li.alert::before { background: #d62828; top: 10px; transform: none; }
 }
 .alert-tag .ic { width: 17px; height: 17px; }
 ol.items li.alert .iname, ol.items li.alert .ilink { color: #a11616; }
+
+/* ---- featured link (12/2/26): one "Uses" button that should stand out, e.g. the Moon Phases animation ---- */
+.uses.feature {
+  background: #ff9f1c; border-color: #e07a00; color: #3d1f00 !important;
+  font-size: 17px; font-weight: 700; padding: 6px 16px;
+  box-shadow: 0 2px 6px rgba(224, 122, 0, 0.35);
+}
+.uses.feature:hover { background: #ff8c00; }
+.uses.feature .ic { width: 22px; height: 22px; color: #3d1f00; }
