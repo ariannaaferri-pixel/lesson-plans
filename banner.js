@@ -11,7 +11,7 @@
   var BUTTONS = [
     { label: 'Assignments', sub: 'Current quarter', url: 'https://ktufsd.instructure.com/courses/94292/modules/83449', icon: 'list' },
     { label: 'ESSRT', sub: 'Printable', url: 'https://www.nysed.gov/sites/default/files/programs/state-assessment/earth_space_science_ref_tables_2026.pdf', icon: 'book' },
-    { label: 'ESSRT Explorer', sub: 'Animations', url: 'https://troutmanscience.com', icon: 'play' },
+    { label: 'ESSRT Explorer and Lab Animations', sub: '', url: 'https://troutmanscience.com', icon: 'play' },
     { label: 'Syllabus', sub: '', url: 'https://ktufsd.instructure.com/courses/81792/modules/47074', icon: 'doc' },
     { label: 'Resources', sub: 'Study guides', url: 'https://ktufsd.instructure.com/courses/94292/modules/74138', icon: 'folder' }
   ];
