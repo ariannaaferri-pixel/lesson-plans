@@ -448,3 +448,14 @@ ol.items li.alert .iname, ol.items li.alert .ilink { color: #a11616; }
 }
 .uses.feature:hover { background: #ff8c00; }
 .uses.feature .ic { width: 22px; height: 22px; color: #3d1f00; }
+
+/* ---- late-work rows with "Done in class" and "Due" dates (she asked 12/17/26) ---- */
+.lblock ul { columns: auto; list-style: none; padding: 4px 18px 10px; }
+.lblock li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; padding: 7px 0; border-bottom: 1px solid #e3e7ee; }
+.lblock li:last-child { border-bottom: none; }
+.lblock .lname { flex: 1 1 260px; min-width: 0; }
+.lblock .ldates { display: flex; flex-wrap: wrap; gap: 6px; }
+.lblock .ldone, .lblock .ldue { font-size: 14px; white-space: nowrap; padding: 2px 10px; border-radius: 999px; }
+.lblock .ldone { background: #f1f4f9; color: #4a5566; }
+.lblock .ldue { background: #fff; color: var(--blue-dark); box-shadow: inset 0 0 0 1.5px var(--blue); }
+.lblock .ldone b, .lblock .ldue b { font-weight: 600; }
