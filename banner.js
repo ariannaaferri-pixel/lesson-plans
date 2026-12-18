@@ -13,7 +13,8 @@
     { label: 'ESSRT', sub: 'Printable', url: 'https://www.nysed.gov/sites/default/files/programs/state-assessment/earth_space_science_ref_tables_2026.pdf', icon: 'book' },
     { label: 'ESSRT Explorer and Lab Animations', sub: '', url: 'https://troutmanscience.com', icon: 'play' },
     { label: 'Syllabus', sub: '', url: 'https://ktufsd.instructure.com/courses/81792/modules/47074', icon: 'doc' },
-    { label: 'Resources', sub: 'Study guides', url: 'https://ktufsd.instructure.com/courses/94292/modules/74138', icon: 'folder' }
+    { label: 'Resources', sub: 'Study guides', url: 'https://ktufsd.instructure.com/courses/94292/modules/74138', icon: 'folder' },
+    { label: 'Message Me', sub: 'Canvas Inbox', url: 'https://ktufsd.instructure.com/conversations', icon: 'mail' }
   ];
 
   var ICON = {
@@ -21,7 +22,8 @@
     book: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
     play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/>',
     doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>',
-    folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'
+    folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'
   };
   function svg(k) {
     return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" ' +
@@ -59,7 +61,7 @@
     '.hb-title .hb-kicker{margin:0;font:600 13px/1.2 "Inter",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85)}',
     '.hb-title h1{margin:2px 0 0;font:700 28px/1.1 "Outfit","Inter",Arial,sans-serif;color:#fff}',
     '.hb-title p{margin:3px 0 0;font-size:15px;color:rgba(255,255,255,.9)}',
-    '.hb-btns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;flex:1 1 0;min-width:0}',
+    '.hb-btns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;flex:1 1 0;min-width:0}',
     '.hb-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;background:#fff;color:#1f4fd8;text-decoration:none;',
     'border-radius:14px;padding:8px 6px;min-height:84px;box-shadow:0 2px 6px rgba(10,30,90,.18);transition:transform .12s,box-shadow .12s}',
     '.hb-btn:hover,.hb-btn:focus-visible{transform:translateY(-2px);box-shadow:0 6px 14px rgba(10,30,90,.28)}',
@@ -68,7 +70,7 @@
     '.hb-txt b{font:600 15px/1.15 "Outfit","Inter",Arial,sans-serif}',
     '.hb-txt small{font-size:12px;color:#5d6877;margin-top:2px}',
     '.home-sub{margin:0 0 4px;font:600 14px/1.2 "Inter",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1f4fd8}',
-    '@media (max-width:980px){.home-banner{flex-wrap:wrap}.hb-btns{flex:1 1 100%;grid-template-columns:repeat(5,minmax(0,1fr))}}@media (max-width:760px){.hb-btns{grid-template-columns:repeat(3,minmax(0,1fr))}.hb-title{white-space:normal}}',
+    '@media (max-width:980px){.home-banner{flex-wrap:wrap}.hb-btns{flex:1 1 100%;grid-template-columns:repeat(6,minmax(0,1fr))}}@media (max-width:760px){.hb-btns{grid-template-columns:repeat(3,minmax(0,1fr))}.hb-title{white-space:normal}}',
     '@media (max-width:640px){.home-banner{padding:14px 16px;gap:12px}.hb-art{width:60px;height:60px}',
     '.hb-title h1{font-size:24px}.hb-btns{grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}',
     '.hb-btn{min-height:50px;padding:8px 10px;flex-direction:row;justify-content:flex-start;text-align:left}.hb-txt{align-items:flex-start}.hb-ic{width:32px;height:32px}.hb-txt small{display:none}}'
