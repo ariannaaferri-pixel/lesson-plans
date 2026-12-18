@@ -14,7 +14,7 @@
     { label: 'ESSRT Explorer and Lab Animations', sub: '', url: 'https://troutmanscience.com', icon: 'play' },
     { label: 'Syllabus', sub: '', url: 'https://ktufsd.instructure.com/courses/81792/modules/47074', icon: 'doc' },
     { label: 'Resources', sub: 'Study guides', url: 'https://ktufsd.instructure.com/courses/94292/modules/74138', icon: 'folder' },
-    { label: 'Message Me', sub: 'Canvas Inbox', url: 'https://ktufsd.instructure.com/conversations', icon: 'mail' }
+    { label: 'Due Dates', sub: 'Late work', url: '#late', icon: 'cal', local: true }
   ];
 
   var ICON = {
@@ -23,6 +23,7 @@
     play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/>',
     doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>',
     folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'
   };
   function svg(k) {
@@ -47,7 +48,7 @@
     '</svg>';
 
   var btns = BUTTONS.map(function (b) {
-    return '<a class="hb-btn" href="' + b.url + '" target="_blank" rel="noopener">' +
+    return '<a class="hb-btn" href="' + b.url + '"' + (b.local ? ' data-local="1"' : ' target="_blank" rel="noopener"') + '>' +
       '<span class="hb-ic">' + svg(b.icon) + '</span>' +
       '<span class="hb-txt"><b>' + b.label + '</b>' + (b.sub ? '<small>' + b.sub + '</small>' : '') + '</span></a>';
   }).join('');
@@ -69,6 +70,11 @@
     '.hb-txt{display:flex;flex-direction:column;align-items:center;min-width:0;line-height:1.2}',
     '.hb-txt b{font:600 15px/1.15 "Outfit","Inter",Arial,sans-serif}',
     '.hb-txt small{font-size:12px;color:#5d6877;margin-top:2px}',
+    '.hb-msg{display:inline-flex;align-items:center;gap:5px;margin-left:12px;padding:2px 10px 2px 8px;border-radius:999px;vertical-align:1px;',
+    'font:600 12px/1.4 "Inter",Arial,sans-serif;letter-spacing:0;text-transform:none;color:#fff;text-decoration:none;',
+    'background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);transition:background .12s}',
+    '.hb-msg:hover,.hb-msg:focus-visible{background:rgba(255,255,255,.3)}',
+    '.hb-msg svg{width:14px;height:14px}',
     '.home-sub{margin:0 0 4px;font:600 14px/1.2 "Inter",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1f4fd8}',
     '@media (max-width:980px){.home-banner{flex-wrap:wrap}.hb-btns{flex:1 1 100%;grid-template-columns:repeat(6,minmax(0,1fr))}}@media (max-width:760px){.hb-btns{grid-template-columns:repeat(3,minmax(0,1fr))}.hb-title{white-space:normal}}',
     '@media (max-width:640px){.home-banner{padding:14px 16px;gap:12px}.hb-art{width:60px;height:60px}',
@@ -83,10 +89,22 @@
   var ban = document.createElement('header');
   ban.className = 'home-banner';
   ban.innerHTML = ART +
-    '<div class="hb-title"><p class="hb-kicker">Welcome to</p><h1>Earth &amp; Space Science</h1>' +
+    '<div class="hb-title"><p class="hb-kicker">Welcome to' +
+    '<a class="hb-msg" href="https://ktufsd.instructure.com/conversations" target="_blank" rel="noopener">' + svg('mail') + 'Message Me</a></p><h1>Earth &amp; Space Science</h1>' +
     '<p>Mrs. Troutman &middot; Kenmore West</p></div>' +
     '<nav class="hb-btns" aria-label="Course links">' + btns + '</nav>';
   head.parentNode.replaceChild(ban, head);
+
+  /* "Due Dates" button (12/18/26): opens the late-work drop-downs that are still accepting work and jumps there */
+  Array.prototype.forEach.call(ban.querySelectorAll('a[data-local]'), function (a) {
+    a.addEventListener('click', function (ev) {
+      var sec = document.getElementById('late');
+      if (!sec) return;
+      ev.preventDefault();
+      Array.prototype.forEach.call(sec.querySelectorAll('.lblock:not(.past)'), function (d) { d.open = true; });
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
 
   /* small label so students know the agenda starts here */
   var top = document.querySelector('.topbar');
